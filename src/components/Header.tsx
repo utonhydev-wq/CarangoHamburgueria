@@ -14,7 +14,10 @@ export const Header: React.FC = () => {
         style={{ transform: `scaleX(${progress})` }}
       />
 
-      <header className="sticky top-0 z-40 border-b border-cream/10 bg-obsidian/90 backdrop-blur-md">
+      <header
+        className="sticky top-0 z-40 border-b border-cream/10 bg-obsidian/96 md:bg-obsidian/90 md:backdrop-blur-sm"
+        style={{ paddingTop: 'env(safe-area-inset-top, 0px)' }}
+      >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:h-16 sm:px-6 lg:px-8">
           {/* Zone 1: Single-element Brand wordmark */}
           <a

@@ -6,8 +6,11 @@ import { CarangoAssistant } from './CarangoAssistant';
 export const FloatingWhatsApp: React.FC = () => {
   return (
     <div
-      className="fixed right-4 z-40 flex flex-col items-end gap-3 sm:right-6"
-      style={{ bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))' }}
+      className="fixed z-40 flex flex-col items-end gap-3"
+      style={{
+        bottom: 'calc(1rem + env(safe-area-inset-bottom, 0px))',
+        right: 'calc(1rem + env(safe-area-inset-right, 0px))',
+      }}
     >
       {/* Coded Virtual Assistant positioned directly above WhatsApp */}
       <CarangoAssistant />

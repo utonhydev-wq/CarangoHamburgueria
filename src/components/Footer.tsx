@@ -5,7 +5,10 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-cream/10 bg-obsidian pt-7 pb-28 sm:py-8">
+    <footer
+      className="border-t border-cream/10 bg-obsidian pt-7 sm:pt-8"
+      style={{ paddingBottom: 'calc(6.75rem + env(safe-area-inset-bottom, 0px))' }}
+    >
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
         <div>
           <p className="font-display text-sm font-bold text-cream">

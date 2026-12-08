@@ -61,7 +61,9 @@ export const ChristmasSnow: React.FC = () => {
 
   if (reducedMotion) return null;
 
-  const visibleFlakes = isMobile ? ALL_FLAKES.slice(0, 12) : ALL_FLAKES;
+  const visibleFlakes = isMobile
+    ? ALL_FLAKES.slice(0, 8)
+    : ALL_FLAKES.slice(0, 16);
 
   return (
     <div

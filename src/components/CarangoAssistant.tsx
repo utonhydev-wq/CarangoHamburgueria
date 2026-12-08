@@ -249,7 +249,7 @@ export const CarangoAssistant: React.FC = () => {
             : 'Abrir assistente virtual: Dúvidas sobre Cardápio e Loja'
         }
         title={isOpen ? 'Fechar ajuda' : 'Dúvidas? Cardápio & Loja'}
-        className="hero-enter mr-1 flex h-11 w-11 items-center justify-center rounded-full border border-amber-brand/55 bg-charcoal/95 text-amber-brand shadow-lg shadow-obsidian/65 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-amber-brand hover:text-obsidian active:scale-[0.97]"
+        className="hero-enter mr-1 flex h-11 w-11 items-center justify-center rounded-full border border-amber-brand/55 bg-charcoal text-amber-brand shadow-lg shadow-obsidian/65 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:bg-amber-brand hover:text-obsidian active:scale-[0.97]"
       >
         {isOpen ? (
           <X className="h-5 w-5" />

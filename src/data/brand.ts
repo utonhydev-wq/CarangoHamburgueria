@@ -5,6 +5,7 @@ export interface ShowcaseVideo {
   subtitle: string;
   highlights: string[];
   src: string;
+  poster: string;
   durationLabel: string;
 }
 
@@ -52,6 +53,7 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
       'Empanados dourados na fritadeira, corte na tábua de madeira e batata crinkle com cheddar cremoso e cebolinha fresca.',
     highlights: ['Empanados crocantes', 'Batata crinkle', 'Cheddar & cebolinha'],
     src: '/assets/aistudio/carango_hamburgueria_1796682765_4047189742170822310_8569567182_a610c617.mp4',
+    poster: '/assets/aistudio/poster_porcoes.jpg',
     durationLabel: '0:13',
   },
   {
@@ -62,6 +64,7 @@ export const SHOWCASE_VIDEOS: ShowcaseVideo[] = [
       'Clássicos artesanais com sabor de brasa e preço que cabe na rotina: Carango Grill, Mini Gol e Carango Coalho.',
     highlights: ['Carango Grill', 'Mini Gol', 'Carango Coalho'],
     src: '/assets/aistudio/carango_hamburgueria_1795124075_4034113999106873544_8569567182_404fc0ca.mp4',
+    poster: '/assets/aistudio/poster_baratissimos.jpg',
     durationLabel: '0:07',
   },
 ];
