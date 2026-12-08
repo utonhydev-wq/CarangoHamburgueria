@@ -1,0 +1,6 @@
+{
+  "name": "Carango Hamburgueria",
+  "description": "Igual você, apaixonado por hambúrguer. Hambúrguer artesanal em Prazeres, Jaboatão dos Guararapes - PE. Loja e Delivery todos os dias, das 18h às 23h.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,293 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+  --color-obsidian: #0f0d0c;
+  --color-charcoal: #181512;
+  --color-charcoal-light: #221d19;
+  --color-cream: #faf7f2;
+  --color-sand: #b8aea2;
+  --color-amber-brand: #f5b700;
+  --color-ember: #ea580c;
+}
+
+@layer base {
+  html {
+    background-color: #0f0d0c;
+    color: #faf7f2;
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: #0f0d0c;
+    color: #faf7f2;
+    min-height: 100dvh;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f5b700;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: "Outfit", system-ui, -apple-system, sans-serif;
+}
+
+.headline-balance {
+  text-wrap: balance;
+}
+
+/* Logo organic float (GPU transform only) */
+@keyframes logoFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0);
+  }
+}
+
+.animate-logo-float {
+  animation: logoFloat 4.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Editorial subtle shimmer on primary CTA (GPU transform only) */
+@keyframes ctaShimmer {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-18deg);
+  }
+  35%,
+  100% {
+    transform: translate3d(260%, 0, 0) skewX(-18deg);
+  }
+}
+
+.cta-shimmer-track {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-shimmer-track::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  animation: ctaShimmer 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.cta-shimmer-subtle::after {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(245, 183, 0, 0.14) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation-delay: 2.2s;
+}
+
+/* Subtle WhatsApp floating ring pulse every 4s (GPU transform + opacity only) */
+@keyframes whatsappRingPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  38% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.whatsapp-pulse-ring {
+  animation: whatsappRingPulse 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Lightweight GPU-only snowfall (transform + opacity only) */
+@keyframes snowDrift {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--snow-opacity, 0.45);
+  }
+  50% {
+    transform: translate3d(var(--snow-sway, 16px), 48vh, 0);
+    opacity: var(--snow-opacity, 0.45);
+  }
+  90% {
+    opacity: var(--snow-opacity, 0.45);
+  }
+  100% {
+    transform: translate3d(calc(var(--snow-sway, 16px) * -0.5), 108vh, 0);
+    opacity: 0;
+  }
+}
+
+.snow-flake {
+  animation-name: snowDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+/* Live open status smooth oscillation + subtle emerald glow (GPU transform + opacity) */
+@keyframes status-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.96;
+  }
+  50% {
+    transform: translate3d(0, -1.5px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
+@keyframes status-dot-glow {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.animate-status-float {
+  animation: status-float 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-status-dot-glow {
+  animation: status-dot-glow 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Cinematic hero entry cascade (within first 400ms, GPU-only) */
+@keyframes heroEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.hero-enter {
+  animation: heroEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Fluid crossfade + micro-scale for menu filter transitions */
+@keyframes menuFilterIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translate3d(0, 6px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-menu-filter {
+  animation: menuFilterIn 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Spring open animation for Virtual Assistant panel */
+@keyframes assistantSpring {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.93);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -2px, 0) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-assistant-spring {
+  transform-origin: bottom right;
+  animation: assistantSpring 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+/* Stagger scroll reveal (GPU transform + opacity only) */
+.reveal-item {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-item.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-logo-float,
+  .animate-status-float,
+  .animate-status-dot-glow,
+  .hero-enter,
+  .animate-menu-filter,
+  .animate-assistant-spring,
+  .cta-shimmer-track::after,
+  .whatsapp-pulse-ring,
+  .snow-flake {
+    animation: none !important;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
